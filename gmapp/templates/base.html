@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}My Website{% endblock %}</title>
+
+    <!-- Load static files -->
+    {% load static %}
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+    
+    <style>
+      :root {
+        --bg: #0f172a; /* slate-900 */
+        --muted: #94a3b8; /* slate-400 */
+        --text: #e2e8f0; /* slate-200 */
+        --accent: #38bdf8; /* sky-400 */
+        --ring: rgba(56, 189, 248, 0.35);
+        --card: #111827; /* gray-900 */
+      }
+      .site-footer {
+        background: var(--bg);
+        color: var(--text);
+        font: 16px/1.6 system-ui, -apple-system, Segoe UI, Roboto,
+          "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji",
+          "Segoe UI Emoji";
+      }
+      .site-footer a {
+        color: var(--text);
+        text-decoration: none;
+      }
+      .site-footer a:hover {
+        color: white;
+      }
+
+      .footer-wrap {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 56px 20px;
+        display: grid;
+        gap: 32px;
+        grid-template-columns: repeat(12, 1fr);
+      }
+      .footer-col {
+        background: none;
+        padding: 0 8px;
+      }
+
+      /* Columns layout */
+      .footer-col:nth-child(1) {
+        grid-column: span 5;
+      }
+      .footer-col:nth-child(2) {
+        grid-column: span 3;
+      }
+      .footer-col:nth-child(3) {
+        grid-column: span 2;
+      }
+      .footer-col:nth-child(4) {
+        grid-column: span 2;
+      }
+
+      /* Brand */
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 700;
+        font-size: 1.25rem;
+        letter-spacing: 0.2px;
+      }
+      .logo {
+        width: 28px;
+        height: 28px;
+        fill: var(--accent);
+        filter: drop-shadow(0 0 12px var(--ring));
+      }
+      .about {
+        color: var(--muted);
+        margin: 12px 0 16px;
+        max-width: 40ch;
+      }
+
+      /* Socials */
+      .socials {
+        display: flex;
+        gap: 10px;
+      }
+      .social {
+        width: 38px;
+        height: 38px;
+        display: grid;
+        place-items: center;
+        border-radius: 12px;
+        background: rgba(148, 163, 184, 0.12);
+        transition: transform 0.15s ease, background 0.2s ease,
+          box-shadow 0.2s ease;
+        box-shadow: inset 0 0 0 1px rgba(148, 163, 184, 0.18);
+      }
+      .social:hover {
+        transform: translateY(-2px);
+        background: rgba(148, 163, 184, 0.22);
+        box-shadow: 0 10px 24px -12px rgba(2, 132, 199, 0.45);
+      }
+      .social svg {
+        width: 18px;
+        height: 18px;
+        fill: var(--text);
+        opacity: 0.9;
+      }
+
+      /* Lists */
+      .footer-col h3 {
+        font-size: 1rem;
+        margin: 0 0 10px;
+        letter-spacing: 0.4px;
+      }
+      .links,
+      .contacts {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+      .links li {
+        margin: 6px 0;
+      }
+      .links a {
+        color: var(--muted);
+      }
+      .links a:hover {
+        color: var(--text);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+
+      /* Contact list */
+      .contact .contacts li {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        margin: 10px 0;
+      }
+      .contact svg {
+        width: 18px;
+        height: 18px;
+        fill: var(--accent);
+        margin-top: 2px;
+        flex: 0 0 18px;
+      }
+      .contact a {
+        color: var(--text);
+      }
+      .contact a:hover {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+
+      /* Bottom bar */
+      .footer-bottom {
+        border-top: 1px solid rgba(148, 163, 184, 0.18);
+        padding: 14px 20px;
+        display: flex;
+        gap: 16px;
+        justify-content: space-between;
+        align-items: center;
+        max-width: 1200px;
+        margin: 0 auto;
+        color: var(--muted);
+      }
+      .legal {
+        display: flex;
+        gap: 16px;
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+      .legal a {
+        color: var(--muted);
+      }
+      .legal a:hover {
+        color: var(--text);
+      }
+
+      /* Responsiveness */
+      @media (max-width: 960px) {
+        .footer-col:nth-child(1) {
+          grid-column: span 12;
+        }
+        .footer-col:nth-child(2) {
+          grid-column: span 6;
+        }
+        .footer-col:nth-child(3) {
+          grid-column: span 6;
+        }
+        .footer-col:nth-child(4) {
+          grid-column: span 12;
+        }
+        .about {
+          max-width: 60ch;
+        }
+      }
+      @media (max-width: 640px) {
+        .footer-wrap {
+          padding: 40px 16px;
+          gap: 20px;
+        }
+        .footer-col {
+          padding: 0;
+        }
+        .footer-bottom {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 8px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header -->
+    <header>
+      <h1>My Django Website</h1>
+      <nav>
+        <a href="/">Home</a>
+        <a href="/service">Services</a>
+        <a href="/about">About</a>
+        <a href="/contact-us">Contact</a>
+      </nav>
+    </header>
+
+    <!-- Main Page Content -->
+    <main>
+      {% block content %}
+      <!-- Page-specific content goes here -->
+      {% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="footer-wrap">
+        <!-- Brand / About -->
+        <section class="footer-col">
+          <a href="#" class="brand">
+            <!-- Simple inline SVG logo (editable) -->
+            <svg
+              class="logo"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path
+                d="M12 2l9 5v10l-9 5-9-5V7l9-5zm0 2.2L5 7.1v9.8l7 3.9 7-3.9V7.1l-7-2.9z"
+              />
+            </svg>
+            <span>Tech Solutions</span>
+          </a>
+          <p class="about">
+            We build reliable web & mobile products. Reach out for partnerships,
+            quotes, or support — we're here to help.
+          </p>
+          <div class="socials" aria-label="Social links">
+            <a href="#" aria-label="Facebook" class="social">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M13.5 9H15V6h-1.5C11.6 6 11 7.1 11 8.7V10H9v3h2v5h3v-5h2.1l.4-3H14v-1c0-.6.2-1 1-1z"
+                />
+              </svg>
+            </a>
+            <a href="#" aria-label="Twitter" class="social">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M22 5.8c-.7.3-1.5.6-2.3.7.8-.5 1.4-1.2 1.7-2.1-.8.5-1.7.9-2.7 1.1C18 4.8 17 4.3 15.9 4.3c-2.1 0-3.8 1.8-3.8 3.9 0 .3 0 .6.1.8-3.1-.2-5.9-1.7-7.7-4.1-.3.6-.5 1.2-.5 1.9 0 1.3.6 2.4 1.6 3.1-.6 0-1.1-.2-1.6-.4 0 1.9 1.3 3.4 3 3.8-.3.1-.7.1-1 .1-.2 0-.5 0-.7-.1.5 1.6 2 2.7 3.7 2.8-1.4 1.1-3.1 1.7-5 1.7H3c1.8 1.1 3.9 1.7 6.1 1.7 7.3 0 11.3-6.2 11.3-11.6v-.5c.8-.6 1.5-1.3 2.1-2.1z"
+                />
+              </svg>
+            </a>
+            <a href="#" aria-label="LinkedIn" class="social">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M6 9H3v12h3V9zM4.5 3C3.7 3 3 3.7 3 4.5S3.7 6 4.5 6 6 5.3 6 4.5 5.3 3 4.5 3zM21 14.5c0-3.6-1.9-5.5-4.4-5.5-2 0-2.9 1.1-3.4 1.9V9H10v12h3v-6.5c0-1.7.8-2.8 2.3-2.8 1.4 0 2.2 1 2.2 2.8V21h3v-6.5z"
+                />
+              </svg>
+            </a>
+          </div>
+        </section>
+
+        <!-- Quick Links -->
+        <nav class="footer-col" aria-label="Footer navigation">
+          <h3>Quick Links</h3>
+          <ul class="links">
+            <li><a href="#">Home</a></li>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Services</a></li>
+            <li><a href="#">Portfolio</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+        </nav>
+
+        <!-- Services -->
+        <section class="footer-col">
+          <h3>Services</h3>
+          <ul class="links">
+            <li><a href="#">Web Development</a></li>
+            <li><a href="#">Mobile Apps</a></li>
+            <li><a href="#">UI/UX Design</a></li>
+            <li><a href="#">Cloud & DevOps</a></li>
+            <li><a href="#">E‑commerce</a></li>
+          </ul>
+        </section>
+
+        <!-- Contact -->
+        <address class="footer-col contact">
+          <h3>Contact</h3>
+          <ul class="contacts">
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M6.6 10.8c1.3 2.6 3.4 4.7 6 6l2-2c.2-.2.6-.3.9-.2 1.1.4 2.2.6 3.4.6.5 0 .9.4.9.9V20c0 .5-.4.9-.9.9C11.7 20.9 3.1 12.3 3.1 2.9c0-.5.4-.9.9-.9H6c.5 0 .9.4.9.9 0 1.2.2 2.3.6 3.4.1.3 0 .6-.2.9l-2 2z"
+                />
+              </svg>
+              <a href="tel:+923218471919">+92 321 8471919</a>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 3.2l-8 5-8-5V6l8 5 8-5v1.2z"
+                />
+              </svg>
+              <a href="mailto:info@techsolutions.com">info@techsolutions.com</a>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M12 2C7 2 3 6 3 11c0 6.2 7.5 11 8.3 11.5.4.2.9.2 1.3 0 .8-.5 8.3-5.3 8.3-11.5 0-5-4-9-9-9zm0 12.5c-2 0-3.5-1.6-3.5-3.5S10 7.5 12 7.5s3.5 1.6 3.5 3.5-1.6 3.5-3.5 3.5z"
+                />
+              </svg>
+              2nd Floor, DHA Phase 5, Lahore
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm-2.3 4.3L12 13 6.3 8.3 5 9.7 12 16l7-6.3-1.3-1.4z"
+                />
+              </svg>
+              <a
+                href="https://wa.me/923218471919?text=Hello%20Tech%20Solutions%2C%20I%27d%20like%20to%20know%20more."
+                target="_blank"
+                rel="noopener"
+                >WhatsApp Us</a
+              >
+            </li>
+          </ul>
+        </address>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2025 Tech Solutions Pvt. Ltd. All rights reserved.</p>
+        <ul class="legal">
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms</a></li>
+          <li><a href="#">Sitemap</a></li>
+        </ul>
+      </div>
+    </footer>
+
+    <!-- JS Files -->
+    <script src="{% static 'js/script.js' %}"></script>
+  </body>
+</html>

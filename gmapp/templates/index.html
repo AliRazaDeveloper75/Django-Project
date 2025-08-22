@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>{% block title %}My Home Page{% endblock %}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- External CSS/JS -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+    <script src="{% static 'js/script.js' %}" defer></script>
+
+    <!-- Quick Styling (can move to style.css) -->
+  </head>
+
+  <body>
+    <!-- Hero Section -->
+    <section class="hero">
+      <h2>Welcome to Our Professional Website</h2>
+      <p>
+        We provide high-quality solutions for businesses and individuals.
+        Explore our services to see how we can help you succeed.
+      </p>
+      <a href="#" class="btn">Get Started</a>
+    </section>
+
+    <!-- Services Section -->
+    <section>
+      <h2 style="text-align: center">Our Services</h2>
+      <div class="cards">
+        <div class="card">
+          <h3>Web Development</h3>
+          <p>
+            Custom websites and applications built with the latest technologies
+            for speed and scalability.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Mobile Apps</h3>
+          <p>
+            Cross-platform mobile app solutions that engage users and drive
+            growth.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Digital Marketing</h3>
+          <p>
+            SEO, social media, and paid campaigns to grow your online presence
+            effectively.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section>
+      <h2 style="text-align: center">About Us</h2>
+      <p>
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis sodales,
+        velit at laoreet facilisis, lorem arcu feugiat arcu, ut tincidunt erat
+        turpis sit amet mi. Our mission is to deliver excellence through
+        technology and creativity.
+      </p>
+    </section>
+
+    <!-- Footer -->
+    <!-- Responsive Footer (HTML + CSS only)
+     - Drop this <footer> anywhere in your page body
+     - Uses CSS variables for easy theming
+     - Pure HTML/CSS, no external libraries
+-->
+
+    <!-- Example Button Function -->
+    <script>
+      function sayHello() {
+        alert("Hello! Welcome to My Django Website 🚀");
+      }
+    </script>
+  </body>
+</html>
+
+{% endblock %}
