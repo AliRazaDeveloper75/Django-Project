@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+{% load static %}
+<!DOCTYPE html>
+<html>
+  <head>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+    <title>Contact Us</title>
+  </head>
+  <body>
+    <h2>Contact Us</h2>
+    <!-- contact.html -->
+    <form method="post">
+      {% csrf_token %} {{ form.as_p }}
+      <button type="submit">Send</button>
+    </form>
+  </body>
+</html>
+
+{% endblock %}

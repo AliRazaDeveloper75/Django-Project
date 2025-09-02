@@ -15,13 +15,16 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 from django.contrib import admin
-from django.urls import path
+from django.urls import path, include
 from gmapp import views
 
 urlpatterns = [
-    path('admin/', admin.site.urls),
     path('', views.index, name='index'),
+
+    
+    path('admin/', admin.site.urls),
     path('about/', views.about, name='about'),
     path('service/', views.service, name='service'),
     path('contact-us/', views.contact, name='contact'),
+    path('', include('gmapp.urls')),  # include app urls
 ]

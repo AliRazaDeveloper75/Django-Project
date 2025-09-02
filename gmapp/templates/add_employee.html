@@ -1,0 +1,62 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Add Employee</title>
+  <link rel="stylesheet" href="{% static 'css/contact.css' %}">
+</head>
+<body>
+  <div class="contact-wrap">
+    <div class="contact-card">
+      <div class="card-head">
+        <h1 class="card-title">Add Employee</h1>
+        <p class="card-sub">Fill in details to register a new employee</p>
+      </div>
+
+      <form method="post" class="contact-form">
+        {% csrf_token %}
+
+        <div>
+          <label for="first_name">First Name</label>
+          <input type="text" name="first_name" required>
+        </div>
+
+        <div>
+          <label for="last_name">Last Name</label>
+          <input type="text" name="last_name" required>
+        </div>
+
+        <div>
+          <label for="email">Email</label>
+          <input type="email" name="email" required>
+        </div>
+
+        <div>
+          <label for="phone">Phone</label>
+          <input type="text" name="phone">
+        </div>
+
+        <div>
+          <label for="position">Position</label>
+          <input type="text" name="position" required>
+        </div>
+
+        <div>
+          <label for="department">Department</label>
+          <input type="text" name="department">
+        </div>
+
+        <div class="field-span-2">
+          <label for="hire_date">Hire Date</label>
+          <input type="date" name="hire_date" required>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn-primary">Save Employee</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</body>
+</html>
