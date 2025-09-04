@@ -100,3 +100,4 @@ def add_gm(request):
 
 def gm_success(request):
     return render(request, "gm_success.html")
+ 

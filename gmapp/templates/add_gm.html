@@ -1,1 +1,22 @@
-<h1>add_gm page</h1>
+
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/gm.css' %}">
+<form method="POST">
+    {% csrf_token %}
+    <label for="name">Name:</label>
+    <input type="text" id="name" name="name" required><br>
+
+    <label for="qualification">Qualification:</label>
+    <input type="text" id="qualification" name="qualification" required><br>
+
+    <label for="salary">Salary:</label>
+    <input type="text" id="salary" name="salary" required><br>
+
+    <label for="address">Address:</label>
+    <input type="text" id="address" name="address" required><br>
+
+    <label for="marital_status">Marital Status:</label>
+    <input type="text" id="marital_status" name="marital_status" required><br>
+
+    <input type="submit" value="Add GM">
+</form>

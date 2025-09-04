@@ -1,0 +1,131 @@
+/* Reset some basic styles */
+body, h1, h2, h3, h4, h5, h6, p, label, input, button, div {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+  background: linear-gradient(120deg, #f0f4f8 0%, #e2eafc 100%);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.contact-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+.contact-card {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(60, 72, 88, 0.15);
+  padding: 2.5rem 2rem;
+  max-width: 820px;
+  transition: box-shadow 0.2s;
+}
+
+.contact-card:hover {
+  box-shadow: 0 12px 40px rgba(60, 72, 88, 0.22);
+}
+
+.card-head {
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.card-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #2d3a4b;
+  margin-bottom: 0.5rem;
+}
+
+.card-sub {
+  font-size: 1rem;
+  color: #6c7a89;
+}
+
+.contact-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.2rem 1rem;
+}
+
+.contact-form > div {
+  display: flex;
+  flex-direction: column;
+}
+
+.field-span-2 {
+  grid-column: span 2;
+}
+
+label {
+  font-size: 1rem;
+  color: #34495e;
+  margin-bottom: 0.4rem;
+  font-weight: 500;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="date"] {
+  padding: 0.7rem 0.9rem;
+  border: 1px solid #dbe2ea;
+  border-radius: 8px;
+  font-size: 1rem;
+  background: #f7fafc;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  outline: none;
+}
+
+input:focus {
+  border-color: #5b9df9;
+  box-shadow: 0 0 0 2px #e2eafc;
+}
+
+.form-actions {
+  grid-column: span 2;
+  display: flex;
+  justify-content: center;
+  margin-top: 1.5rem;
+}
+
+.btn-primary {
+  background: linear-gradient(90deg, #5b9df9 0%, #3b7ddd 100%);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 0.8rem 2.2rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(91, 157, 249, 0.12);
+  transition: background 0.2s, box-shadow 0.2s;
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+  background: linear-gradient(90deg, #3b7ddd 0%, #5b9df9 100%);
+  box-shadow: 0 4px 16px rgba(91, 157, 249, 0.18);
+}
+
+@media (max-width: 600px) {
+  .contact-card {
+    padding: 1.2rem 0.7rem;
+    max-width: 98vw;
+  }
+  .contact-form {
+    grid-template-columns: 1fr;
+    gap: 1rem 0;
+  }
+  .field-span-2, .form-actions {
+    grid-column: span 1;
+  }
+}

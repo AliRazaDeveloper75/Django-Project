@@ -7,7 +7,10 @@ class gm(models.Model):
     salary = models.CharField(max_length=100)
     address = models.CharField(max_length=100)
     marital_status = models.CharField(max_length=100)
+ 
 
+
+ 
 class ali(models.Model):
     name = models.CharField(max_length=100)
     age = models.IntegerField()

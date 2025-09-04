@@ -1,0 +1,173 @@
+/* Reset and base styles */
+body, h1, h2, h3, h4, h5, h6, p, label, input, button, div {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+  background: linear-gradient(120deg, #e0eafc 0%, #cfdef3 100%);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.5s;
+}
+
+/* Container animation */
+.contact-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  animation: fadeIn 1.2s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(40px);}
+  to { opacity: 1; transform: translateY(0);}
+}
+
+.contact-card {
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 8px 32px rgba(60, 72, 88, 0.15);
+  padding: 2.5rem 2rem;
+  max-width: 420px;
+  width: 100%;
+  transition: box-shadow 0.2s, transform 0.2s;
+  animation: cardPop 0.8s cubic-bezier(.68,-0.55,.27,1.55);
+}
+
+@keyframes cardPop {
+  0% { transform: scale(0.95);}
+  60% { transform: scale(1.03);}
+  100% { transform: scale(1);}
+}
+
+.contact-card:hover {
+  box-shadow: 0 12px 40px rgba(60, 72, 88, 0.22);
+  transform: translateY(-4px) scale(1.02);
+}
+
+.card-head {
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.card-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #2d3a4b;
+  margin-bottom: 0.5rem;
+  letter-spacing: 1px;
+  animation: slideDown 0.7s;
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-30px);}
+  to { opacity: 1; transform: translateY(0);}
+}
+
+.card-sub {
+  font-size: 1rem;
+  color: #6c7a89;
+  animation: fadeIn 1.2s;
+}
+
+.contact-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.2rem 1rem;
+}
+
+.contact-form > div {
+  display: flex;
+  flex-direction: column;
+  animation: fadeIn 1.2s;
+}
+
+.field-span-2 {
+  grid-column: span 2;
+}
+
+label {
+  font-size: 1rem;
+  color: #34495e;
+  margin-bottom: 0.4rem;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="date"] {
+  padding: 0.7rem 0.9rem;
+  border: 1px solid #dbe2ea;
+  border-radius: 8px;
+  font-size: 1rem;
+  background: #f7fafc;
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.3s;
+  outline: none;
+}
+
+input:focus {
+  border-color: #5b9df9;
+  box-shadow: 0 0 0 2px #e2eafc;
+  background: #eaf6ff;
+  animation: inputFocus 0.3s;
+}
+
+@keyframes inputFocus {
+  from { background: #f7fafc;}
+  to { background: #eaf6ff;}
+}
+
+.form-actions {
+  grid-column: span 2;
+  display: flex;
+  justify-content: center;
+  margin-top: 1.5rem;
+}
+
+.btn-primary {
+  background: linear-gradient(90deg, #5b9df9 0%, #3b7ddd 100%);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 0.8rem 2.2rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(91, 157, 249, 0.12);
+  transition: background 0.2s, box-shadow 0.2s, transform 0.2s;
+  animation: btnAppear 1.2s;
+}
+
+@keyframes btnAppear {
+  from { opacity: 0; transform: scale(0.8);}
+  to { opacity: 1; transform: scale(1);}
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+  background: linear-gradient(90deg, #3b7ddd 0%, #5b9df9 100%);
+  box-shadow: 0 4px 16px rgba(91, 157, 249, 0.18);
+  transform: scale(1.05);
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+  .contact-card {
+    padding: 1.2rem 0.7rem;
+    max-width: 98vw;
+  }
+  .contact-form {
+    grid-template-columns: 1fr;
+    gap: 1rem 0;
+  }
+  .field-span-2, .form-actions {
+    grid-column: span 1;
+  }
+}
